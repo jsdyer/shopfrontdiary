@@ -30,6 +30,13 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('retrieved')")
+                address_url = f"http://127.0.0.1:{server.server_port}/example-tool/?city=Halifax&address=48+Upper+Water&edition=1899%E2%80%931900#history"
+                page.goto(address_url)
+                page.locator('#timeline strong').wait_for()
+                assert page.locator('#address').input_value() == 'Halifax · 48 Upper Water'
+                assert 'No listing transcribed' in page.locator('#timeline tr').filter(has=page.locator('strong')).inner_text()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                page.wait_for_function("document.querySelector('#metadata').textContent.includes('retrieved')")
                 page.locator('#evidence').select_option('Printed vacancy')
                 assert '100–102 Upper Water' in page.locator('#pairs').inner_text()
                 assert page.locator('#pairs tbody tr').count() == 2

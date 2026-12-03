@@ -5,6 +5,8 @@ load(data => {
   function source(r) { return link(r.page+' ↗', r.source); }
   const cities = [...new Set(data.rows.map(row => row.city))];
   const preset = document.body.dataset;
+  const query = new URLSearchParams(location.search);
+  const linked = data.rows.find(row => row.city === query.get('city') && row.address === query.get('address'));
   options('compare-city', cities, preset.city || 'Halifax');
   options('evidence', ['All addresses', 'Both editions', 'One edition only', 'Printed vacancy']);
 
@@ -67,8 +69,10 @@ load(data => {
     $('addressnote').textContent = key+' appears in '+found+' of '+editions.length+' selected editions for this city.';
     const timeline = [];
     for (const group of editions) {
-      if (!group.entries.length) timeline.push([group.edition,'No listing transcribed for this address in this edition','—','—']);
-      for (const row of group.entries) timeline.push([group.edition,row.name,row.trade,source(row)]);
+      const isLinked = linked && key === addressKey(linked) && group.edition === query.get('edition');
+      const edition = () => isLinked ? node('strong', group.edition+' · linked edition') : group.edition;
+      if (!group.entries.length) timeline.push([edition(),'No listing transcribed for this address in this edition','—','—']);
+      for (const row of group.entries) timeline.push([edition(),row.name,row.trade,source(row)]);
     }
     table('timeline',['Edition','Recorded name','Trade or status','Original'],timeline);
   }
@@ -96,9 +100,14 @@ load(data => {
     render();
   }
   $('city').onchange = editions; $('edition').onchange = render; $('search').oninput = render; $('address').onchange = history;
-  if (preset.city && preset.address) {
-    $('city').value = preset.city;
-    $('search').value = preset.address;
+  const initial = linked || preset;
+  if (initial.city && initial.address) {
+    $('city').value = initial.city;
+    $('search').value = initial.address;
   }
   editions();
+  if (linked) {
+    $('address').value = addressKey(linked);
+    history();
+  }
 });

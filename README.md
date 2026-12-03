@@ -26,6 +26,8 @@ Direct examples
 
 Reviewed rows live in `sources/records.json`. The monthly workflow retrieves the two complete Halifax directory PDFs and seven Vancouver page reproductions and verifies their fingerprints. A changed source requires reviewing its transcription before publication. The date on the site is the last successful retrieval and the editions shown are historical.
 
+Address links accept a printed city, address and optional edition. For example, [48 Upper Water in 1899–1900](https://coolcode.ca/shopfrontdiary/?city=Halifax&address=48+Upper+Water&edition=1899%E2%80%931900#history) opens the exact address history and marks the requested edition, including a missing transcription.
+
 Search terms and selections remain in the browser. Run `python3 scripts/refresh.py` to check the originals, `node --test tests/*.test.mjs` and `python3 -m unittest discover -s tests` to check the application, then `python3 scripts/build.py` to build offline. Serve `dist/`. With Playwright installed, `python3 tests/browser_smoke.py` checks navigation and filtering.
 
 <!-- schedule-reliability -->
