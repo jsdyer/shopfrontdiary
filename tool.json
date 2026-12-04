@@ -1,14 +1,17 @@
 {
   "id": "shopfrontdiary",
   "title": "Shopfront Diary",
-  "description": "Compare two historic directories address by address to trace shops, neighbours and recorded vacancies in Halifax and Vancouver.",
+  "description": "Compare two historic directories, shop by shop, in Halifax, Montréal, Toronto, Vancouver or Winnipeg. Open the printed page behind each listing.",
   "category": "places",
   "tags": [
     "Halifax",
     "Vancouver",
     "food",
     "city directories",
-    "history"
+    "history",
+    "Montréal",
+    "Toronto",
+    "Winnipeg"
   ],
   "icon": "map",
   "url": "/shopfrontdiary/",
@@ -17,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Digitized Halifax and Vancouver directories supply selected shop listings and their printed source pages from 1890–1909.",
+    "detail": "Selected Canadian directory pages from 1842 to 1909 document shops, trades and recorded vacancies. Each city has its own sample of streets and editions.",
     "cadence": "Monthly",
     "probes": [
       {

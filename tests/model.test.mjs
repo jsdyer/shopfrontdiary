@@ -37,3 +37,11 @@ test('Both spellings find the hat listings without changing the printed names', 
   assert.equal(history[0].entries[0].name, 'W Cunningham');
   assert.ok(history[1].entries[0].source.endsWith('#page=274'));
 });
+
+test('new streets keep distinct source pages, shared numbers and printed vacancies', () => {
+  const books = listings(rows, 'All cities', 'All editions', 'Montreal 156 Notre-Dame');
+  assert.deepEqual(books.map(r => r.name), ['R. Graham','Graham & Mathewson']);
+  assert.ok(books[0].source.endsWith('/page/n159/mode/1up'));
+  assert.deepEqual(addressHistory(rows,'Winnipeg · 370 Main').map(e=>e.entries.length), [1,2]);
+  assert.equal(addressHistory(rows,'Toronto · 120 King East')[0].entries[0].trade,'Explicit vacancy');
+});

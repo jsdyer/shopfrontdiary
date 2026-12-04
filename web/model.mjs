@@ -1,12 +1,12 @@
 function searchText(value) {
-  return value.toLowerCase().replace(/[–—]/g, '-');
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[–—-]/g, ' ');
 }
 
 export function listings(rows, city, edition, query) {
   const words = searchText(query).trim().split(/\s+/).filter(Boolean);
   return rows.filter(row => {
-    const text = searchText([row.address, row.name, row.trade, ...(row.aliases || [])].join(' '));
-    return (city === 'Both cities' || row.city === city) &&
+    const text = searchText([row.city, row.address, row.name, row.trade, ...(row.aliases || [])].join(' '));
+    return (city === 'All cities' || row.city === city) &&
       (edition === 'All editions' || row.edition === edition) && words.every(word => text.includes(word));
   });
 }

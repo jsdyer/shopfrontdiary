@@ -1,5 +1,5 @@
 {
-  "coverage": "Halifax 1890–1900 · Vancouver 1891–1909",
+  "coverage": "Halifax 1890–1900 · Montréal 1842–45 · Toronto 1868–1900 · Vancouver 1891–1909 · Winnipeg 1891 and 1899",
   "rows": [
     {
       "city": "Halifax",
@@ -467,8 +467,476 @@
       "trade": "Baker, confectioner and caterer",
       "source": "https://westendvancouver.wordpress.com/wp-content/uploads/2018/11/john-oben-henderson_s-bc-gazetteer-and-directory-1901-page-751.jpg",
       "page": "Printed page 751"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1842–43",
+      "address": "103 Notre Dame",
+      "name": "H. C. McLeod",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36990/page/n159/mode/1up",
+      "page": "Printed page 156"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1842–43",
+      "address": "114 Notre Dame",
+      "name": "C. P. Leprohon",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36990/page/n159/mode/1up",
+      "page": "Printed page 156"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1842–43",
+      "address": "126 Notre Dame",
+      "name": "William Greig",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36990/page/n159/mode/1up",
+      "page": "Printed page 156"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1842–43",
+      "address": "142 Notre Dame",
+      "name": "J. H. Tebbetts",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36990/page/n159/mode/1up",
+      "page": "Printed page 156"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1842–43",
+      "address": "156 Notre Dame",
+      "name": "R. Graham",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36990/page/n159/mode/1up",
+      "page": "Printed page 156"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "114 Notre Dame",
+      "name": "C. P. Leprohon",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "115 Notre Dame",
+      "name": "Robert W. S. Mackay",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "142 Notre Dame",
+      "name": "J. H. Tebbetts",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "156 Notre Dame",
+      "name": "Graham & Mathewson",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "173 Notre Dame",
+      "name": "Andrew Connell",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Montréal",
+      "edition": "1844–45",
+      "address": "195 Notre Dame",
+      "name": "J. Walton",
+      "trade": "Listed under booksellers, stationers and bookbinders",
+      "source": "https://archive.org/details/cihm_36992/page/n208/mode/1up",
+      "page": "Printed page 203"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "48 King East",
+      "name": "Canadian Journal of Commerce · E. T. Broomfield & Co.",
+      "trade": "Publishers",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "50 King East",
+      "name": "H. J. Morse & Co.",
+      "trade": "Bankers and exchange dealers",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "52 & 54 King East",
+      "name": "Rice Lewis & Son",
+      "trade": "Wholesale and retail hardware",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "62 King East",
+      "name": "Adam Miller",
+      "trade": "Bookseller and stationer",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "64 King East",
+      "name": "William A. Lyon",
+      "trade": "Photographer",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "66 & 68 King East",
+      "name": "Brown Brothers",
+      "trade": "Importing and manufacturing stationers",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "70 King East",
+      "name": "Bell & Co.",
+      "trade": "Book and job printers",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "76 King East",
+      "name": "Henry Rowsell",
+      "trade": "Bookseller and stationer",
+      "source": "https://archive.org/details/cihm_32439/page/n126/mode/1up",
+      "page": "Printed page 95"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "120 King East",
+      "name": "Vacant store",
+      "trade": "Explicit vacancy",
+      "source": "https://archive.org/details/cihm_32439/page/n127/mode/1up",
+      "page": "Printed page 96"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "122 King East",
+      "name": "John Eastwood & Son",
+      "trade": "Dry goods and clothing",
+      "source": "https://archive.org/details/cihm_32439/page/n127/mode/1up",
+      "page": "Printed page 96"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1868–69",
+      "address": "124 King East",
+      "name": "Charles Dawbarn & Co.",
+      "trade": "Seedsmen and florists",
+      "source": "https://archive.org/details/cihm_32439/page/n127/mode/1up",
+      "page": "Printed page 96"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "30–34 King East",
+      "name": "Rice Lewis & Son Ltd.",
+      "trade": "Hardware",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "40–42 King East",
+      "name": "Vacant",
+      "trade": "Explicit vacancy",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "44 King East",
+      "name": "E. Harris Co. Ltd.",
+      "trade": "Paints",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "46 King East",
+      "name": "Headquarters Hotel",
+      "trade": "Hotel",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "48 King East",
+      "name": "Thomas Hough",
+      "trade": "Restaurant",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "50 King East",
+      "name": "Quebec Bank",
+      "trade": "Bank",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "62 King East",
+      "name": "H. S. Watkins",
+      "trade": "Tobaccos",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "64–8 King East",
+      "name": "Brown Bros. Ltd.",
+      "trade": "Wholesale stationers",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "74–76 King East",
+      "name": "Rowsell & Hutchison",
+      "trade": "Stationers and bookbinders",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "78–80 King East",
+      "name": "Toronto Coffee House Association",
+      "trade": "Toronto Coffee House",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "120 King East",
+      "name": "Edwin Vivian",
+      "trade": "Listed as “furn”",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "122 King East",
+      "name": "Dominion Shoe Co.",
+      "trade": "Shoes",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Toronto",
+      "edition": "1900",
+      "address": "124 King East",
+      "name": "George Keith",
+      "trade": "Seeds",
+      "source": "https://archive.org/details/torontodirec00midiuoft/page/n142/mode/1up",
+      "page": "Printed page 165"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "364 Main",
+      "name": "Arcade · Mrs. Elizabeth Furner",
+      "trade": "Millinery and fancy goods",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "368 Main",
+      "name": "Wm. Perret",
+      "trade": "Jeweller",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "370 Main",
+      "name": "W. J. Boyd",
+      "trade": "Baker",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "372 Main",
+      "name": "Miss Elizabeth Bain",
+      "trade": "Millinery",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "376 Main",
+      "name": "Great Northern Ry. line",
+      "trade": "Railway",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "390 Main",
+      "name": "London House · Wright Bros.",
+      "trade": "Dry goods",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "394 Main",
+      "name": "Wm. J. Mitchell",
+      "trade": "Druggist",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1891",
+      "address": "414 Main",
+      "name": "Miss Annie E. Maycock",
+      "trade": "Fancy goods",
+      "source": "https://archive.org/details/P000921-2-2/page/n58/mode/1up",
+      "page": "Printed page 117"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "364 Main",
+      "name": "Wpg. Book & Stationery Co.",
+      "trade": "Books and stationery",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "364 Main",
+      "name": "Miss A. E. Maycock",
+      "trade": "Fancy goods",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "368 Main",
+      "name": "H. Sandison",
+      "trade": "Merchant tailor",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "370 Main",
+      "name": "W. J. Boyd",
+      "trade": "Baker",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "370 Main",
+      "name": "D. W. Karn & Co. Ltd.",
+      "trade": "Pianos and organs",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "372 1/2 Main",
+      "name": "Busotti & Carroll",
+      "trade": "Tailors",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "376 Main",
+      "name": "W. Suckling & Co.",
+      "trade": "Real estate",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "390 Main",
+      "name": "London House · Archibald Wright",
+      "trade": "Listed as London House",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
+    },
+    {
+      "city": "Winnipeg",
+      "edition": "1899",
+      "address": "394 Main",
+      "name": "Wm. J. Mitchell",
+      "trade": "Druggist",
+      "source": "https://archive.org/details/P000921-2-10/page/n80/mode/1up",
+      "page": "Printed page 97"
     }
   ],
-  "count": 51,
+  "count": 103,
   "retrieved": "2026-12-04"
 }

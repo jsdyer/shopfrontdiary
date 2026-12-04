@@ -1,13 +1,14 @@
 import {$, link, node, options, table, load} from './ui.mjs';
-import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs?v=hat-shop';
+import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs?v=more-cities';
 load(data => {
-  options('city', ['Both cities', 'Halifax','Vancouver']);
   function source(r) { return link(r.page+' ↗', r.source); }
   const cities = [...new Set(data.rows.map(row => row.city))];
+  cities.sort((a,b) => a.localeCompare(b, 'en'));
+  options('city', ['All cities', ...cities]);
   const preset = document.body.dataset;
   const query = new URLSearchParams(location.search);
   const linked = data.rows.find(row => row.city === query.get('city') && row.address === query.get('address'));
-  options('compare-city', cities, preset.city || 'Halifax');
+  options('compare-city', cities, linked?.city || preset.city || 'Halifax');
   options('evidence', ['All addresses', 'Both editions', 'One edition only', 'Printed vacancy']);
 
   function printedEntries(rows) {
@@ -87,7 +88,7 @@ load(data => {
       $('matches').replaceChildren(node('p','No matches. Try a surname, street name or trade across all editions.','callout'));
     } else {
       table('matches',['Edition','Historic address','Recorded name','Trade or status','Original'],found.map(row => {
-        const jump = link(row.address, '#history');
+        const jump = link(addressKey(row), '#history');
         jump.addEventListener('click', () => { $('address').value = addressKey(row); history(); });
         return [row.edition, jump, row.name, row.trade, source(row)];
       }));
@@ -96,7 +97,7 @@ load(data => {
   }
   function editions() {
     const city = $('city').value;
-    const values = [...new Set(data.rows.filter(r => city === 'Both cities' || r.city === city).map(r => r.edition))].sort();
+    const values = [...new Set(data.rows.filter(r => city === 'All cities' || r.city === city).map(r => r.edition))].sort();
     options('edition', ['All editions',...values]);
     render();
   }

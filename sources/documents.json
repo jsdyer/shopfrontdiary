@@ -34,5 +34,33 @@
   {
     "url": "https://westendvancouver.wordpress.com/wp-content/uploads/2018/11/john-oben-henderson_s-bc-gazetteer-and-directory-1901-page-751.jpg",
     "sha256": "4ba068930c1061586553a8d975125465f8baedaf439f1cba2e3ee1b3b4d156bf"
+  },
+  {
+    "url": "https://archive.org/download/cihm_36990/page/n159.jpg",
+    "sha256": "6e7b5e1f2cece9e3acb928f671b9b1a08ea6d03a599bf4f21def0ab161f3fd6c"
+  },
+  {
+    "url": "https://archive.org/download/cihm_36992/page/n208.jpg",
+    "sha256": "6ca5607acf726c9bd4b721131e291996976634445d3d5a1974bfcef316b0d823"
+  },
+  {
+    "url": "https://archive.org/download/cihm_32439/page/n126.jpg",
+    "sha256": "d15e30a03ea37c2e8182669c35879b6be5368f5e24f126c3e5f28bea5e80a000"
+  },
+  {
+    "url": "https://archive.org/download/cihm_32439/page/n127.jpg",
+    "sha256": "06e81e8c4245c640a0d4727323460639e485a46aec188f46fedd17b1601de4ab"
+  },
+  {
+    "url": "https://archive.org/download/torontodirec00midiuoft/page/n142.jpg",
+    "sha256": "c1970245bc18bb057a66498c2a1604e08224e613b01b622947d7ed25acf797c1"
+  },
+  {
+    "url": "https://archive.org/download/P000921-2-2/page/n58.jpg",
+    "sha256": "f7a55898b65a66422b965562bee0a1bc745e7cafcd69416166f38267cbddb6ed"
+  },
+  {
+    "url": "https://archive.org/download/P000921-2-10/page/n80.jpg",
+    "sha256": "9da636b36c8b6d72bac3bf84989532ec00a3c2da57e69ea1c34b9d91c684a8f7"
   }
 ]

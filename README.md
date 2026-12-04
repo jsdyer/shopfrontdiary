@@ -2,19 +2,27 @@
 
 [Open the diary](https://coolcode.ca/shopfrontdiary/)
 
-Search selected food trades, proprietors and neighbouring premises on Halifax’s Upper Water and Barrington streets, or follow a Vancouver confectioner as his directory listings change. Every result opens its printed evidence.
+Compare selected businesses at historic addresses in Halifax, Montréal, Toronto, Vancouver and Winnipeg. Every result opens its printed evidence.
 
 <!-- coolcode:guide -->
-Follow the Halifax hat shop from 80 to 90 Upper Water. The 1891–92 directory lists the firm at both numbers. Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Each entry links to its source page.
+What happened to the hat shop at 80 Upper Water in Halifax? Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Compare the booksellers at 156 Notre Dame in Montréal, the listings at 48 King East in Toronto or the businesses sharing 370 Main in Winnipeg. Each entry links to its source page.
 <!-- /coolcode:guide -->
 
 Direct examples
 
+- [370 Main Street in Winnipeg](https://coolcode.ca/shopfrontdiary/370-main-winnipeg.html)
+- [156 Notre Dame in Montréal](https://coolcode.ca/shopfrontdiary/156-notre-dame-montreal.html)
+- [48 King Street East in Toronto](https://coolcode.ca/shopfrontdiary/48-king-east-toronto.html)
 - [413 West Hastings Street in Vancouver Directories](https://coolcode.ca/shopfrontdiary/413-hastings-west.html)
 - [608 Granville Street in Vancouver Directories](https://coolcode.ca/shopfrontdiary/608-granville.html)
 - [80 Upper Water Street in Halifax Directories](https://coolcode.ca/shopfrontdiary/80-upper-water.html)
 
 ## Scope and method
+
+- Montréal samples the booksellers, stationers and bookbinders heading in the 1842–43 and 1844–45 directories digitized by Canadiana. The heading describes a trade group. An individual listing need not supply every service.
+- Toronto compares selected King East addresses from Anderson’s 1868–69 directory and the Toronto City Directory for 1900. The 1900 extract uses printed page 165 even though the archive labels it 163.
+- Winnipeg samples Main Street near Portage Avenue in Henderson’s 1891 and 1899 directories from the Peel collection. Multiple businesses can share a number. We expand some abbreviations and put given names first. Matching numbers alone cannot prove building continuity.
+- The three new comparisons link to Internet Archive reader pages. [Address Chronicle](https://coolcode.ca/addresschronicle/) searches the wider OCR text.
 
 - Halifax excerpts come from [McAlpine’s 1890–91 directory](https://data2.archives.ca/obj/001075/f2/nlc008229.pdf) and its [1899–1900 edition](https://data2.archives.ca/obj/001075/f2/nlc008238.pdf) at Library and Archives Canada. Records link to the PDF page number. They combine street, personal and trade listings. Initials, rounded street-number ranges and expanded trade descriptions help search. Each record keeps its printed address and a source page for checking the transcription.
 - The expandable hat shop story also cites three separately reviewed scans, [1891–92, PDF page 534](https://data2.archives.ca/obj/001075/f2/nlc008230.pdf#page=534), [1895–96, PDF page 120](https://data2.archives.ca/obj/001075/f2/nlc008234.pdf#page=120) and [1898–99, PDF page 624](https://data2.archives.ca/obj/001075/f2/nlc008237.pdf#page=624). These links supply context outside the two sampled Halifax editions and the automated fingerprint check. Recheck those pages, the 1898–99 trade entry on PDF page 83 and the 1899–1900 abbreviation key on PDF page 102 when changing the story. The 1899–1900 alphabetical listing on PDF page 274 cross-references Hiseler under Heisler. Optional row aliases match either spelling while preserving the displayed transcription.
@@ -23,9 +31,9 @@ Direct examples
 - The address history groups exact transcribed addresses within a city. Listings at overlapping number ranges or different locations stay separate. Search a surname to find people across addresses. The choices reflect the pages reviewed and cannot establish a business’s opening or closing date. An explicit “shop unoccupied” entry is an observation for that edition.
 - Halifax’s citywide civic renumbering affects modern comparisons. Use the [municipal conversion table](https://www.halifax.ca/sites/default/files/documents/about-the-city/archives/AboutTheCity_MunicipalArchives_SearchToolsCivicAddresses_PDF4.pdf) and check other records before matching buildings.
 
-## Refresh and development
+## Expand or customize
 
-Reviewed rows live in `sources/records.json`. The monthly workflow retrieves the two complete Halifax directory PDFs and seven Vancouver page reproductions and verifies their fingerprints. A changed source requires reviewing its transcription before publication. The date on the site is the last successful retrieval and the editions shown are historical.
+Reviewed rows live in `sources/records.json`. The monthly workflow retrieves the two complete Halifax directory PDFs, seven Vancouver reproductions and the reviewed Internet Archive page images and verifies their fingerprints. A changed source requires reviewing its transcription before publication. To expand a city, verify each printed page, add its document URL and SHA-256 to `sources/documents.json`, then add the transcribed rows and update coverage and count. Include two editions for a new city. Optional permanent examples belong in `scripts/place_pages.py` and the hub’s use cases. Commit the refreshed edition with the sources, then publish through the main Pages workflow. The date on the site is the last successful retrieval and the editions shown are historical.
 
 Address links accept a printed city, address and optional edition. For example, [48 Upper Water in 1899–1900](https://coolcode.ca/shopfrontdiary/?city=Halifax&address=48+Upper+Water&edition=1899%E2%80%931900#history) opens the exact address history and marks the requested edition, including a missing transcription.
 
