@@ -19,7 +19,7 @@ def case_content(data, city, address):
         items.append(f'<li><strong>{escape(r["edition"])} · {escape(r["name"])}</strong> · {escape(r["trade"])} · {source}</li>')
     result = "<ul>" + "".join(items) + "</ul>" if items else "<p>This edition contains no transcribed listing for that exact address.</p>"
     if city == 'Halifax' and address == '80 Upper Water':
-        result += '<p>The next clue is at number 90. <a href="#hat-story">Follow the hat shop through four directories</a>.</p>'
+        result += '<p>The next clue is at number 90. <a href="#hat-story">Follow the hat shop through five directories</a>.</p>'
     return attrs, result + '<p><a href="#history">Explore the address timeline</a> · <a href="#search">Find another street or shop</a></p>'
 
 

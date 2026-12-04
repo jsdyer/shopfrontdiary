@@ -71,7 +71,7 @@ def main():
                     assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/shopfrontdiary/' + slug + '.html'
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert page.locator('#hat-story').evaluate('d=>d.open')
-                assert page.locator('#hat-story li').count() == 4
+                assert page.locator('#hat-story li').count() == 5
                 page.get_by_text('Follow number 90').click()
                 page.locator('#timeline').get_by_text('G J Heisler & Co').wait_for()
                 assert 'W Cunningham' in page.locator('#timeline').inner_text()
