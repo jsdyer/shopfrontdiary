@@ -5,7 +5,7 @@ function searchText(value) {
 export function listings(rows, city, edition, query) {
   const words = searchText(query).trim().split(/\s+/).filter(Boolean);
   return rows.filter(row => {
-    const text = searchText([row.address, row.name, row.trade].join(' '));
+    const text = searchText([row.address, row.name, row.trade, ...(row.aliases || [])].join(' '));
     return (city === 'Both cities' || row.city === city) &&
       (edition === 'All editions' || row.edition === edition) && words.every(word => text.includes(word));
   });

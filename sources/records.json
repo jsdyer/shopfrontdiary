@@ -143,7 +143,11 @@
       "name": "G J Hiseler",
       "trade": "Hats, caps and furs",
       "source": "https://data2.archives.ca/obj/001075/f2/nlc008229.pdf#page=485",
-      "page": "PDF page 485"
+      "page": "PDF page 485",
+      "aliases": [
+        "Heisler",
+        "George J Hiseler"
+      ]
     },
     {
       "city": "Halifax",
@@ -153,6 +157,28 @@
       "trade": "Explicit vacancy",
       "source": "https://data2.archives.ca/obj/001075/f2/nlc008238.pdf#page=630",
       "page": "PDF page 630"
+    },
+    {
+      "city": "Halifax",
+      "edition": "1890–91",
+      "address": "90 Upper Water",
+      "name": "W Cunningham",
+      "trade": "Tailor and clothier",
+      "source": "https://data2.archives.ca/obj/001075/f2/nlc008229.pdf#page=485",
+      "page": "PDF page 485"
+    },
+    {
+      "city": "Halifax",
+      "edition": "1899–1900",
+      "address": "90 Upper Water",
+      "name": "G J Heisler & Co",
+      "trade": "Hats and caps",
+      "source": "https://data2.archives.ca/obj/001075/f2/nlc008238.pdf#page=274",
+      "page": "PDF page 274",
+      "aliases": [
+        "Hiseler",
+        "George J Heisler"
+      ]
     },
     {
       "city": "Halifax",
@@ -443,5 +469,5 @@
       "page": "Printed page 751"
     }
   ],
-  "count": 49
+  "count": 51
 }

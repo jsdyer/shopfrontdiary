@@ -26,3 +26,14 @@ test('Comparison preserves ranges, multiple entries, explicit vacancies and orig
   assert.deepEqual(shops.filter(pair => matchesEvidence(pair, 'Both editions')).map(pair => pair.address), ['413 Hastings W']);
   assert.ok(shops.find(pair => pair.address === '4 Arcade').earlier[0].source.endsWith('751.jpg'));
 });
+
+test('Both spellings find the hat listings without changing the printed names', () => {
+  for (const query of ['Hiseler', 'Heisler']) {
+    assert.deepEqual(listings(rows, 'Halifax', 'All editions', query).map(r => [r.address,r.name]), [
+      ['80 Upper Water','G J Hiseler'], ['90 Upper Water','G J Heisler & Co']
+    ]);
+  }
+  const history = addressHistory(rows, 'Halifax · 90 Upper Water');
+  assert.equal(history[0].entries[0].name, 'W Cunningham');
+  assert.ok(history[1].entries[0].source.endsWith('#page=274'));
+});

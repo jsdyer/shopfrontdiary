@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Historic Halifax and Vancouver City Directories · {{TITLE}}</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=place-examples"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Historic Halifax and Vancouver City Directories · {{TITLE}}</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=hat-shop"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
 <main id="main"><div class="mast"><div class="kicker">{{TITLE}}</div><h1>Historic Halifax and Vancouver City Directories</h1><p class="intro">{{DESCRIPTION}}</p><p class="route-links" aria-label="Historic addresses"><!-- place-links --></p><!-- place-example --><div class="meta" id="metadata">Loading source details…</div></div><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
@@ -19,5 +19,17 @@
 <section><h2>Browse the directory</h2><p>Search the selected listings by trade, proprietor or historic address. A match opens the address history across the sampled editions.</p>
 <div class="controls"><label>City<select id="city"></select></label><label>Directory edition<select id="edition"></select></label><label>Address, shop or trade<input type="search" id="search" placeholder="Try oyster or 608 Granville"></label></div>
 <p id="summary" role="status"></p><div id="matches" class="tablewrap"></div></section>
-<section id="history"><h2>At this address</h2><label>Historic address <select id="address"></select></label><p id="addressnote" class="callout"></p><div id="timeline" class="tablewrap" aria-live="polite"></div></section>
+<section id="history"><h2>At this address</h2><label>Historic address <select id="address"></select></label><p id="addressnote" class="callout"></p><div id="timeline" class="tablewrap" aria-live="polite"></div>
+<details id="hat-story">
+<summary>What happened to the hat shop at 80 Upper Water?</summary>
+<p>Number 80 stood empty by the 1899–1900 directory, but George J. still turns up selling hats at number 90. For a time the business had listings at both addresses.</p>
+<ol>
+<li><a href="https://data2.archives.ca/obj/001075/f2/nlc008229.pdf#page=485">1890–91, PDF page 485</a> · G. J. Hiseler sold hats, caps and furs at 80. W. Cunningham, a tailor, was listed at 90.</li>
+<li><a href="https://data2.archives.ca/obj/001075/f2/nlc008230.pdf#page=534">1891–92, PDF page 534</a> · G. J. Hiseler &amp; Co. appeared at both 80 and 90.</li>
+<li><a href="https://data2.archives.ca/obj/001075/f2/nlc008237.pdf#page=624">1898–99, PDF page 624</a> · John Montgomery appeared at 80. George J. Heisler &amp; Co. appeared at 90.</li>
+<li><a href="https://data2.archives.ca/obj/001075/f2/nlc008238.pdf#page=630">1899–1900, PDF page 630</a> · The shop at 80 was vacant. Look a few lines down for the firm at 90. The <a href="https://data2.archives.ca/obj/001075/f2/nlc008238.pdf#page=274">alphabetical entry on PDF page 274</a> lists hats and caps there and directs readers from Heisler to Hiseler.</li>
+</ol>
+<p>The listings suggest the same business continued at 90. They leave open when it gave up 80 and why. The two middle editions are extra clues for this story. The comparison table samples the first and last.</p>
+<p><a href="./?city=Halifax&amp;address=80+Upper+Water#history">Follow number 80</a> · <a href="./?city=Halifax&amp;address=90+Upper+Water#history">Follow number 90</a></p>
+</details></section>
 <section><h2>Reading a directory entry</h2><p>These selected pages are snapshots of what an editor recorded in an edition. A missing entry in this extract leaves an open question. An explicit vacancy is shown only when the original directory describes the shop that way.</p><p>Halifax adopted new civic numbers in the early-to-mid 1960s. Match a printed address against the city’s conversion list before looking for it on a modern map.</p><div class="links"><a href="https://www.halifax.ca/sites/default/files/documents/about-the-city/archives/AboutTheCity_MunicipalArchives_SearchToolsCivicAddresses_PDF4.pdf">Halifax civic-number conversion ↗</a><a href="https://bccd.vpl.ca/">BC City Directories ↗</a><a href="https://westendvancouver.wordpress.com/biographies-n-z/biographies-o/oben-john-1862-1919/">Vancouver source-page credits ↗</a></div></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Searches and selections stay in this browser. <a href="https://coolcode.ca/report/?tool=shopfrontdiary" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

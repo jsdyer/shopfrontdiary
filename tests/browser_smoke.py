@@ -70,6 +70,14 @@ def main():
                     assert page.locator('.place-evidence li a').count() > 1
                     assert page.locator('link[rel="canonical"]').get_attribute('href') == 'https://coolcode.ca/shopfrontdiary/' + slug + '.html'
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                assert page.locator('#hat-story').evaluate('d=>d.open')
+                assert page.locator('#hat-story li').count() == 4
+                page.get_by_text('Follow number 90').click()
+                page.locator('#timeline').get_by_text('G J Heisler & Co').wait_for()
+                assert 'W Cunningham' in page.locator('#timeline').inner_text()
+                assert page.locator('#hat-story').evaluate('d=>d.open')
+                page.locator('#search').fill('Hiseler')
+                assert page.locator('#matches tbody tr').count() == 2
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
         finally:

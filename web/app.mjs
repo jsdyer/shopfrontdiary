@@ -1,5 +1,5 @@
 import {$, link, node, options, table, load} from './ui.mjs';
-import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs';
+import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs?v=hat-shop';
 load(data => {
   options('city', ['Both cities', 'Halifax','Vancouver']);
   function source(r) { return link(r.page+' ↗', r.source); }
@@ -59,6 +59,7 @@ load(data => {
 
   function history() {
     const key = $('address').value;
+    $('hat-story').open = ['Halifax · 80 Upper Water','Halifax · 90 Upper Water'].includes(key);
     const editions = addressHistory(data.rows, key);
     if (!editions.length) {
       $('timeline').replaceChildren();
@@ -100,6 +101,9 @@ load(data => {
     render();
   }
   $('city').onchange = editions; $('edition').onchange = render; $('search').oninput = render; $('address').onchange = history;
+  document.querySelector('a[href="#hat-story"]')?.addEventListener('click', () => {
+    $('hat-story').open = true;
+  });
   const initial = linked || preset;
   if (initial.city && initial.address) {
     $('city').value = initial.city;
