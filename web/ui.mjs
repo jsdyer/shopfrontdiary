@@ -26,10 +26,18 @@ export function table(id, headers, rows) {
   const body = grid.createTBody();
   for (const values of rows) {
     const row = body.insertRow();
-    for (const value of values) {
+    for (const [index, value] of values.entries()) {
       const cell = row.insertCell();
+      const label = node('span', headers[index], 'column-name');
+      label.setAttribute('aria-hidden','true');
+      cell.append(label);
       cell.append(value instanceof Node ? value : document.createTextNode(String(value)));
     }
+  }
+  // Mobile rows stack visually. Keep the table structure in accessibility trees.
+  const roles = {table:'table', thead:'rowgroup', tbody:'rowgroup', tr:'row', th:'columnheader', td:'cell'};
+  for (const element of [grid, ...grid.querySelectorAll('thead,tbody,tr,th,td')]) {
+    element.setAttribute('role', roles[element.localName]);
   }
   $(id).replaceChildren(grid);
 }

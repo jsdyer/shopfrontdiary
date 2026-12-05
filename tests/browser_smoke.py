@@ -37,6 +37,15 @@ def main():
                 assert 'No listing transcribed' in page.locator('#timeline tr').filter(has=page.locator('strong')).inner_text()
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('retrieved')")
+                assert page.locator('link[rel=icon]').get_attribute('href') == './shop.svg'
+                page.locator('#next').press('Enter')
+                first = page.locator('#door').input_value()
+                page.locator('#next').press('Enter')
+                assert page.locator('#door').input_value() != first
+                page.locator('#prev').press('Enter')
+                assert page.locator('#door').input_value() == first
+                page.locator('#prev').click()
+                assert page.locator('#pairs tbody tr').count() > 1
                 page.locator('#evidence').select_option('Printed vacancy')
                 assert '100–102 Upper Water' in page.locator('#pairs').inner_text()
                 assert page.locator('#pairs tbody tr').count() == 2
@@ -57,13 +66,17 @@ def main():
                 page.locator('#search').fill('<img src=x>')
                 assert 'No matches' in page.locator('#matches').inner_text()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
+                page.set_viewport_size({"width": 320, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
                 assert not errors, errors
                 for slug,city,address in [('370-main-winnipeg','Winnipeg','370 Main'),('156-notre-dame-montreal','Montréal','156 Notre Dame'),('48-king-east-toronto','Toronto','48 King East'),('413-hastings-west','Vancouver','413 Hastings W'),('608-granville','Vancouver','608 Granville'),('80-upper-water','Halifax','80 Upper Water')]:
                     page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/{slug}.html')
                     page.locator('#timeline tbody tr').first.wait_for()
+                    assert page.locator('link[rel=icon]').get_attribute('href') == './shop.svg'
+                    assert page.locator('#door').input_value() == address
+                    assert page.locator('#pairs tbody tr').count() == 1
+                    assert page.locator('#pairs .column-name').first.is_visible()
                     assert page.locator('#search').input_value() == address
                     assert page.locator('#city').input_value() == city
                     assert page.locator('#compare-city').input_value() == city
@@ -79,6 +92,13 @@ def main():
                 assert page.locator('#hat-story').evaluate('d=>d.open')
                 page.locator('#search').fill('Hiseler')
                 assert page.locator('#matches tbody tr').count() == 2
+                page.locator('#compare-city').select_option('Winnipeg')
+                page.locator('#door').select_option('370 Main')
+                page.locator('#pairs td a').first.click()
+                page.locator('#timeline tbody tr').first.wait_for()
+                assert page.locator('#address').input_value() == 'Winnipeg · 370 Main'
+                assert 'Boyd' in page.locator('#timeline').inner_text()
+                assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
         finally:

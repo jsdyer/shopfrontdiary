@@ -44,9 +44,11 @@ def publish_pages(stage, template, tool):
         page = template.replace("<body ", "<body " + state + " ", 1)
         page = re.sub(r"<title>.*?</title>", lambda _: "<title>" + escape(title) + " · CoolCode</title>", page, count=1)
         page = re.sub(r"(<h1[^>]*>).*?</h1>", lambda m: m[1] + escape(title) + "</h1>", page, count=1, flags=re.S)
+        page = page.replace('<div class="kicker">Historic Canadian city directories</div>', '<div class="kicker">Shopfront Diary</div>')
+        page = page.replace('<p class="intro">' + escape(tool["description"]) + '</p>', '<p class="intro"><a href="./">Open the full diary</a></p>')
         page = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + escape(description, quote=True), page, count=1)
         example = '<section class="place-evidence" aria-label="Published example"><p>' + escape(description) + '</p>' + evidence + '</section>'
-        page = page.replace("<!-- place-example -->", example).replace("<!-- place-links -->", '<p><a href="./">Open ' + escape(tool["title"]) + '</a></p>')
+        page = page.replace("<!-- place-example -->", example).replace("<!-- place-links -->", "")
         if slug == '80-upper-water':
             page = page.replace('<details id="hat-story">', '<details id="hat-story" open>')
         info = {**tool, "title": title, "description": description, "url": tool["url"] + filename}

@@ -1,4 +1,4 @@
-import {$, link, node, options, table, load} from './ui.mjs';
+import {$, link, node, options, table, load} from './ui.mjs?v=shop';
 import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs?v=more-cities';
 load(data => {
   function source(r) { return link(r.page+' ↗', r.source); }
@@ -22,41 +22,84 @@ load(data => {
     return entries;
   }
 
-  function comparison() {
+  let matching = [];
+  function showDoor() {
+    const picker = $('door');
+    const index = picker.selectedIndex - 1;
+    const shown = index < 0 ? matching : [matching[index]];
+    $('prev').disabled = index < 0;
+    $('next').disabled = index >= matching.length - 1;
+    $('prev').textContent = index === 0 ? '← All' : '← Previous';
+    const city = $('compare-city').value;
+    $('pair-summary').textContent = index < 0
+      ? city + ' · ' + matching.length + (matching.length === 1 ? ' matching address' : ' matching addresses')
+      : city + ' · ' + shown[0].address + ' · ' + (index + 1) + ' of ' + matching.length;
+    if (!shown.length) {
+      $('pairs').replaceChildren(node('p', 'No addresses match this evidence filter in the selected pair.'));
+      return;
+    }
+    table('pairs', ['Address history', $('earlier').value, $('later').value],
+      shown.map(pair => {
+        const params = new URLSearchParams({city, address:pair.address});
+        const address = link(pair.address, './?' + params + '#history');
+        return [address, printedEntries(pair.earlier), printedEntries(pair.later)];
+      }));
+  }
+  $('door').onchange = showDoor;
+  for (const [id, step] of [['prev',-1], ['next',1]]) {
+    $(id).onclick = () => {
+      $('door').selectedIndex += step;
+      showDoor();
+      if ($(id).disabled) $('door').focus({preventScroll:true});
+    };
+  }
+  function comparison(preferred) {
     const city = $('compare-city').value;
     const earlier = $('earlier').value;
     const later = $('later').value;
     const pairs = compareEditions(data.rows, city, earlier, later);
-    const shown = pairs.filter(pair => matchesEvidence(pair, $('evidence').value));
+    matching = pairs.filter(pair => matchesEvidence(pair, $('evidence').value));
     const both = pairs.filter(pair => matchesEvidence(pair, 'Both editions')).length;
-    $('pair-summary').textContent = city + ' · ' + both + ' of ' + pairs.length +
-      ' exact addresses have entries in both sampled editions. Showing ' + shown.length + '.';
-    if (shown.length) {
-      table('pairs', ['Historic address', earlier, later],
-        shown.map(pair => [pair.address, printedEntries(pair.earlier), printedEntries(pair.later)]));
-    } else {
-      $('pairs').replaceChildren(node('p', 'No addresses match this evidence filter in the selected pair.'));
-    }
+    const old = preferred ?? $('door').value;
+    options('door', ['All matching addresses', ...matching.map(pair => pair.address)], old);
+    $('door').closest('.walk').hidden = !matching.length;
+    $('overlap').textContent = both + ' of ' + pairs.length +
+      ' exact addresses have entries in both sampled editions.';
+    showDoor();
   }
 
   function comparisonYears() {
     return [...new Set(data.rows.filter(row => row.city === $('compare-city').value).map(row => row.edition))].sort();
   }
-  function laterYears(preferred) {
+  function laterYears(preferred, address) {
     options('later', comparisonYears().filter(year => year > $('earlier').value), preferred);
-    comparison();
+    comparison(address);
   }
-  function compareCity() {
+  function compareCity(address) {
     const years = comparisonYears();
     const vancouver = $('compare-city').value === 'Vancouver';
-    options('earlier', years.slice(0, -1), vancouver ? '1901' : years[0]);
-    laterYears(vancouver ? '1903' : years.at(-1));
+    let first = vancouver ? '1901' : years[0];
+    let last = vancouver ? '1903' : years.at(-1);
+    if (address) {
+      const recorded = years.filter(year => data.rows.some(row =>
+        row.city === $('compare-city').value && row.address === address && row.edition === year));
+      if (recorded.length >= 2 && !(recorded.includes(first) && recorded.includes(last))) {
+        first = recorded[0];
+        last = recorded.at(-1);
+      } else if (recorded.length === 1 && ![first,last].includes(recorded[0])) {
+        const index = years.indexOf(recorded[0]);
+        first = years[Math.min(index, years.length - 2)];
+        last = years[Math.min(index + 1, years.length - 1)];
+      }
+    }
+    options('earlier', years.slice(0, -1), first);
+    laterYears(last, address || '');
   }
-  $('compare-city').onchange = compareCity;
+  $('compare-city').onchange = () => compareCity();
   $('earlier').onchange = () => laterYears($('later').value);
-  $('later').onchange = comparison;
-  $('evidence').onchange = comparison;
-  compareCity();
+  $('later').onchange = () => comparison();
+  $('evidence').onchange = () => comparison();
+  compareCity(linked?.address || preset.address);
 
   function history() {
     const key = $('address').value;
@@ -114,5 +157,6 @@ load(data => {
   if (linked) {
     $('address').value = addressKey(linked);
     history();
+    if (location.hash === '#history') $('history').scrollIntoView();
   }
 });

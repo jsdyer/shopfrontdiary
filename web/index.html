@@ -1,22 +1,32 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Compare Historic Canadian City Directories · {{TITLE}}</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=more-cities"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Compare Historic Canadian City Directories · {{TITLE}}</title><link rel="icon" type="image/svg+xml" href="./shop.svg"><meta name="theme-color" content="#54222d"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=shop"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-<main id="main"><div class="mast"><div class="kicker">{{TITLE}}</div><h1>Compare Historic Canadian City Directories</h1><p class="intro">{{DESCRIPTION}}</p><!-- place-links --><!-- place-example --><div class="meta" id="metadata">Loading source details…</div></div><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
-<section id="street-comparison"><h2>What changed on the street?</h2>
-<p>Choose a city and two editions. Try 370 Main in Winnipeg. The baker appears twice. Who else turns up at the same address?</p>
+<main id="main"><div class="mast"><div class="sign">
+<div class="lettering"><div class="kicker">Historic Canadian city directories</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p></div>
+<nav aria-label="Shopfront Diary"><a href="#street-comparison">Compare editions</a><a href="#directory">Find a shop or trade</a><a href="#history">Follow an address</a></nav>
+</div><!-- place-links --><!-- place-example --><div class="meta" id="metadata">Loading source details…</div></div><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
+<section id="street-comparison">
+<div class="spread">
+<div class="filters"><h2>Compare editions</h2>
 <div class="controls">
 <label>Comparison city<select id="compare-city"></select></label>
 <label>Earlier edition<select id="earlier"></select></label>
 <label>Later edition<select id="later"></select></label>
 <label>Show addresses<select id="evidence"></select></label>
 </div>
-<p id="pair-summary" class="callout" role="status"></p>
+<p id="overlap"></p>
+<p>Choose a number to follow one address. Use the arrows to step through the other matches.</p>
+</div>
+<div class="ledger">
+<div class="walk" hidden><label>Historic address<select id="door"></select></label><div class="turn"><button id="prev" type="button">← Previous</button><button id="next" type="button">Next →</button></div></div>
+<p id="pair-summary" role="status"></p>
 <div id="pairs" class="tablewrap"></div>
+</div></div>
 <p>“No entry in this extract” means there is no transcription for that exact address in the selected edition. Ranges such as 50–52 and 50 stay separate. A printed vacancy describes a single edition. Trade descriptions come from the entry for that year.</p>
 </section>
-<section><h2>Browse the directory</h2><p>Search the selected listings by trade, proprietor or historic address. A match opens the address history across the sampled editions.</p>
+<section id="directory"><h2>Browse the directory</h2><p>Search the selected listings by trade, proprietor or historic address. A match opens the address history across the sampled editions.</p>
 <div class="controls"><label>City<select id="city"></select></label><label>Directory edition<select id="edition"></select></label><label>Address, shop or trade<input type="search" id="search" placeholder="Try oyster or 608 Granville"></label></div>
 <p id="summary" role="status"></p><div id="matches" class="tablewrap"></div></section>
 <section id="history"><h2>At this address</h2><label>Historic address <select id="address"></select></label><p id="addressnote" class="callout"></p><div id="timeline" class="tablewrap" aria-live="polite"></div>

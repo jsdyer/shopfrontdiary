@@ -5,7 +5,7 @@
 Compare selected businesses at historic addresses in Halifax, Montréal, Toronto, Vancouver and Winnipeg. Every result opens its printed evidence.
 
 <!-- coolcode:guide -->
-What happened to the hat shop at 80 Upper Water in Halifax? Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Compare the booksellers at 156 Notre Dame in Montréal, the listings at 48 King East in Toronto or the businesses sharing 370 Main in Winnipeg. Each entry links to its source page.
+Choose two editions, then use Next and Previous to walk through the matching addresses. Select an address link to see every sampled edition for that location. What happened to the hat shop at 80 Upper Water in Halifax? Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Compare the booksellers at 156 Notre Dame in Montréal, the listings at 48 King East in Toronto or the businesses sharing 370 Main in Winnipeg. Each entry links to its source page.
 <!-- /coolcode:guide -->
 
 Direct examples
