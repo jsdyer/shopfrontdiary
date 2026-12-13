@@ -1,3 +1,4 @@
+import {setupLicences} from './shop-years.mjs';
 import {$, link, node, options, table, load} from './ui.mjs?v=shop';
 import {listings, addressHistory, addressKey, compareEditions, matchesEvidence} from './model.mjs?v=more-cities';
 load(data => {
@@ -103,6 +104,7 @@ load(data => {
 
   function history() {
     const key = $('address').value;
+    $('to-licences').hidden = !key.startsWith('Vancouver · ');
     $('hat-story').open = ['Halifax · 80 Upper Water','Halifax · 90 Upper Water'].includes(key);
     const editions = addressHistory(data.rows, key);
     if (!editions.length) {
@@ -154,6 +156,7 @@ load(data => {
     $('search').value = initial.address;
   }
   editions();
+  setupLicences(data, initial);
   if (linked) {
     $('address').value = addressKey(linked);
     history();

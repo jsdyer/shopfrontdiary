@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import gzip
+import json
 import shutil
 import tempfile
 import threading
@@ -20,6 +22,14 @@ def main():
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
         shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
+        city = Path(temporary) / "licencestreets"
+        (city / "data").mkdir(parents=True)
+        (city / "config.json").write_text(json.dumps({"files":[["business-licences",2024,9999]]}))
+        (city / "data/index.json").write_text(json.dumps({"streets":[["GRANVILLE ST","test",2]],"totals":{"2025":1,"2026":1}}))
+        (city / "data/status.json").write_text(json.dumps({"checked_at":"2026-01-02T00:00:00Z"}))
+        rows = [[2025, "608", "", "Example store", "Shop", "25-123", "Issued", 0],
+                [2026, "608", "2", "Another shop", "Retail", "26-124", "Cancelled", 0]]
+        (city / "data/test.bin").write_bytes(gzip.compress(json.dumps({"GRANVILLE ST":rows}).encode()))
         server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
@@ -99,6 +109,28 @@ def main():
                 assert page.locator('#address').input_value() == 'Winnipeg · 370 Main'
                 assert 'Boyd' in page.locator('#timeline').inner_text()
                 assert not errors, errors
+                page.locator('nav a[href="#licences"]').click()
+                page.locator("#historic-door").select_option("608 Granville")
+                page.locator("#modern-rows td").first.wait_for()
+                assert "Provincial Delicatessen" in page.locator("#earlier-shops").inner_text()
+                assert "Another shop" in page.locator("#modern-rows").inner_text()
+                assert page.locator("#modern-rows tbody tr").count() == 2
+                page.locator("#year-strip button").first.click()
+                assert page.locator("#modern-rows tbody tr").count() == 1
+                page.locator("#issued").check()
+                page.locator("#year-strip button").last.click()
+                assert "No recorded licences" in page.locator("#modern-rows").inner_text()
+                page.locator("#historic-door").select_option("612 Granville")
+                assert "0 licence rows" in page.locator("#modern-status").inner_text()
+                page.locator("#modern-number").fill('608')
+                page.locator("#modern-lookup button").first.click()
+                assert "Your comparison" in page.locator("#compare-note").inner_text()
+                assert page.locator("#modern-rows tbody tr").count() == 2
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.screenshot(path=str(screenshots/"licences.png"),full_page=True)
+                page.locator('#licences a[href="#street-comparison"]').click()
+                page.locator('#street-comparison').wait_for()
+                assert not errors,errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
         finally:

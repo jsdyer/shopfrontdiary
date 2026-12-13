@@ -1,12 +1,41 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Compare Historic Canadian City Directories · {{TITLE}}</title><link rel="icon" type="image/svg+xml" href="./shop.svg"><meta name="theme-color" content="#54222d"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=shop"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Compare Historic Canadian City Directories · {{TITLE}}</title><link rel="icon" type="image/svg+xml" href="./shop.svg"><meta name="theme-color" content="#54222d"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=doors"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
 <main id="main"><div class="mast"><div class="sign">
 <div class="lettering"><div class="kicker">Historic Canadian city directories</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p></div>
-<nav aria-label="Shopfront Diary"><a href="#street-comparison">Compare editions</a><a href="#directory">Find a shop or trade</a><a href="#history">Follow an address</a></nav>
+<nav aria-label="Shopfront Diary"><a href="#street-comparison">Compare editions</a><a href="#directory">Find a shop or trade</a><a href="#history">Follow an address</a><a href="#licences">Vancouver licences</a></nav>
 </div><!-- place-links --><!-- place-example --><div class="meta" id="metadata">Loading source details…</div></div><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
+<section id="licences" hidden>
+<div class="links"><a href="#street-comparison">← Compare directories</a><a id="door-link" href="#licences">Link to this historic shop</a></div>
+<h2>Who traded at this number?</h2>
+<p>Follow a Vancouver shop from the printed directory into the city’s business licences. Buildings, street numbers and tenants can all change between records.</p>
+<label>Historic Vancouver address<select id="historic-door"></select></label>
+<div id="earlier-shops" class="tablewrap"></div>
+<div class="gap">The years between these sources are unknown</div>
+<form id="modern-lookup" hidden>
+<label>Modern house number<input id="modern-number" required maxlength="24" autocomplete="off"></label>
+<label>Vancouver street<input id="modern-street" list="city-streets" required maxlength="100" autocomplete="off" placeholder="Try GRANVILLE ST"></label>
+<datalist id="city-streets"></datalist>
+<button>Compare address</button><button type="button" id="reset-number">Reset to directory</button>
+</form>
+<p id="compare-note"></p>
+<p id="modern-status" role="status" class="callout"></p>
+<button id="retry-licences" type="button" hidden>Try again</button>
+<div id="modern-result" hidden>
+<div class="modern-filters">
+<label>Show licence year<select id="modern-year"></select></label>
+<label><input type="checkbox" id="issued"> Only rows marked Issued</label>
+<a id="full-street" href="/licencestreets/">Open in Licence Streets ↗</a>
+</div>
+<p>Pick a year to see the licence rows below. Pick it again to see all years. A dash means no matching row.</p>
+<div id="year-strip" role="group" aria-label="Licence rows by year"></div>
+<div id="modern-rows" class="tablewrap"></div>
+</div>
+<p>These are annual licence records. One business can have several licences or appear for many years. Even an issued licence cannot confirm that a business is still open. Some addresses are withheld.</p>
+<p class="meta">Contains information licensed under the <a href="https://opendata.vancouver.ca/pages/licence/">Open Government Licence – Vancouver</a>. The street files come from <a href="/licencestreets/">Licence Streets</a>. CoolCode receives a request for a street group. Number searches stay in the browser. City links open the licence search on Vancouver’s site.</p>
+</section>
 <section id="street-comparison">
 <div class="spread">
 <div class="filters"><h2>Compare editions</h2>
@@ -29,7 +58,7 @@
 <section id="directory"><h2>Browse the directory</h2><p>Search the selected listings by trade, proprietor or historic address. A match opens the address history across the sampled editions.</p>
 <div class="controls"><label>City<select id="city"></select></label><label>Directory edition<select id="edition"></select></label><label>Address, shop or trade<input type="search" id="search" placeholder="Try oyster or 608 Granville"></label></div>
 <p id="summary" role="status"></p><div id="matches" class="tablewrap"></div></section>
-<section id="history"><h2>At this address</h2><label>Historic address <select id="address"></select></label><p id="addressnote" class="callout"></p><div id="timeline" class="tablewrap" aria-live="polite"></div>
+<section id="history"><h2>At this address</h2><label>Historic address <select id="address"></select></label><p id="addressnote" class="callout"></p><p><a id="to-licences" href="#licences" hidden>Compare this number with Vancouver business licences →</a></p><div id="timeline" class="tablewrap" aria-live="polite"></div>
 <details id="hat-story">
 <summary>What happened to the hat shop at 80 Upper Water?</summary>
 <p>Number 80 stood empty by the 1899–1900 directory, but George J. still turns up selling hats at number 90. For a time the business had listings at both addresses.</p>
@@ -44,4 +73,4 @@
 <p>The listings suggest the same business continued at 90. They leave open when it gave up 80 and why. The three middle editions are extra clues for this story. The comparison table samples the first and last.</p>
 <p><a href="./?city=Halifax&amp;address=80+Upper+Water#history">Follow number 80</a> · <a href="./?city=Halifax&amp;address=90+Upper+Water#history">Follow number 90</a></p>
 </details></section>
-<section><h2>Reading a directory entry</h2><p>These selected pages are snapshots of what an editor recorded in an edition. A missing entry in this extract leaves an open question. An explicit vacancy is shown only when the original directory describes the shop that way.</p><p>Matching numbers can refer to different premises after renumbering. Halifax adopted new civic numbers in the early-to-mid 1960s. Match a printed address against the city’s conversion list before looking for it on a modern map.</p><div class="links"><a href="https://coolcode.ca/addresschronicle/">Search whole directories in Address Chronicle ↗</a><a href="https://www.halifax.ca/sites/default/files/documents/about-the-city/archives/AboutTheCity_MunicipalArchives_SearchToolsCivicAddresses_PDF4.pdf">Halifax civic-number conversion ↗</a><a href="https://bccd.vpl.ca/">BC City Directories ↗</a><a href="https://westendvancouver.wordpress.com/biographies-n-z/biographies-o/oben-john-1862-1919/">Vancouver source-page credits ↗</a></div></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Searches and selections stay in this browser. <a href="https://coolcode.ca/report/?tool=shopfrontdiary" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<section><h2>Reading a directory entry</h2><p>These selected pages are snapshots of what an editor recorded in an edition. A missing entry in this extract leaves an open question. An explicit vacancy is shown only when the original directory describes the shop that way.</p><p>Matching numbers can refer to different premises after renumbering. Halifax adopted new civic numbers in the early-to-mid 1960s. Match a printed address against the city’s conversion list before looking for it on a modern map.</p><div class="links"><a href="https://coolcode.ca/addresschronicle/">Search whole directories in Address Chronicle ↗</a><a href="https://www.halifax.ca/sites/default/files/documents/about-the-city/archives/AboutTheCity_MunicipalArchives_SearchToolsCivicAddresses_PDF4.pdf">Halifax civic-number conversion ↗</a><a href="https://bccd.vpl.ca/">BC City Directories ↗</a><a href="https://westendvancouver.wordpress.com/biographies-n-z/biographies-o/oben-john-1862-1919/">Vancouver source-page credits ↗</a></div></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Directory searches stay in this browser. <a href="https://coolcode.ca/report/?tool=shopfrontdiary" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

@@ -1,7 +1,7 @@
 {
   "id": "shopfrontdiary",
   "title": "Shopfront Diary",
-  "description": "Compare two historic directories, shop by shop, in Halifax, Montréal, Toronto, Vancouver or Winnipeg. Open the printed page behind each listing.",
+  "description": "Compare historic shops in five Canadian cities. Follow a Vancouver address into modern business licence records.",
   "category": "places",
   "tags": [
     "Halifax",
@@ -11,7 +11,9 @@
     "history",
     "Montréal",
     "Toronto",
-    "Winnipeg"
+    "Winnipeg",
+    "business licences",
+    "storefronts"
   ],
   "icon": "map",
   "url": "/shopfrontdiary/",
@@ -20,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Selected Canadian directory pages from 1842 to 1909 document shops, trades and recorded vacancies. Each city has its own sample of streets and editions.",
+    "detail": "Selected directory pages from 1842 to 1909, plus Vancouver business licences since 1997 via Licence Streets.",
     "cadence": "Monthly",
     "probes": [
       {
